@@ -1,0 +1,227 @@
+/* General Layout */
+body {
+  font-family: system-ui, sans-serif;
+  background: #2C1F5E;
+  color: #E6B548;
+  margin: 0;
+  padding: 0;
+}
+
+.titlecontainer {
+  max-width: 800px;
+  margin-left: 17rem;
+  margin-right: auto;
+  padding: 2rem 0;
+}
+
+header {
+  text-align: left;
+}
+
+h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.sub {
+  display: block;
+  margin: 0.55rem 0.5rem 0;
+  color: #E6B548;
+  font-size: 14px;
+}
+
+/* Main container */
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.animation-box {
+  background: #3A2A73;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  width: 60%;
+  min-height: 400px;
+  margin: auto;
+}
+
+.spinner {
+  margin: auto;
+  width: 50px;
+  height: 50px;
+  border: 6px solid #E6B548;
+  border-top: 6px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Buttons */
+.button-row {
+  display: flex;
+  gap: 10rem;
+  margin-top: 2rem;
+}
+
+.button-row button {
+  border: 2px solid #E6B548;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  color: #E6B548;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 16px;
+}
+
+.button-row button .btn-text {
+  display: inline-block;
+  transform: translateY(2px); 
+}
+
+.button-row button .emoji::before {
+  content: "✨";
+  display: inline-block;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.button-row button:hover .emoji::before {
+  content: "🌠";
+  opacity: 0;
+  transform: scale(0.5);
+  animation: swapEmoji 0.6s forwards;
+}
+
+@keyframes swapEmoji {
+  0% { opacity: 1; transform: scale(1); content: "✨"; }
+  49% { opacity: 0; transform: scale(0.5); content: "✨"; }
+  50% { opacity: 0; transform: scale(0.5); content: "🌠"; }
+  100% { opacity: 1; transform: scale(1); content: "🌠"; }
+}
+
+.button-row button:hover {
+  background: #FFD86B;
+  color: #2C1F5E;
+}
+
+/* Gold Cursor */
+html, body { cursor: none; }
+
+.cursor {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E6B548;
+  position: fixed;
+  top: 0;        
+  left: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #FFD86B, 0 0 30px #FFD86B, 0 0 50px #E6B548;
+  z-index: 9999;
+}
+
+.sparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FFD86B;
+  box-shadow: 0 0 10px #FFD86B, 0 0 20px #E6B548;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: fadeSparkle 0.5s forwards;
+}
+
+@keyframes fadeSparkle {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to   { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+}
+
+.ripple {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #FFD86B;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: rippleEffect 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleEffect {
+  to { transform: translate(-50%, -50%) scale(6); opacity: 0; }
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  color: #333;
+  padding: 1.5rem;
+  border-radius: 12px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.close-btn:hover { background: #357ab8; }
+
+.modal-content input,
+.modal-content textarea {
+  width: 90%;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.modal-content textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+
+
+

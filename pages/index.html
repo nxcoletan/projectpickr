@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Pickr</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <div class="titlecontainer">
+    <header>
+      <h1>🔮Project Picker</h1>
+      <p class="sub">Add project ideas with descriptions and let fate pick one.</p>
+    </header>
+  </div>
+
+  <!-- Main container -->
+  <div class="main-container">
+    <div class="animation-box">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="button-row">
+      <button id="addProjectBtn">
+        <span class="emoji"></span>
+        <span class="btn-text">Add Project</span>
+      </button>
+      <button>
+        <span class="emoji"></span>
+        <span class="btn-text">Reveal</span>
+      </button>
+      <button>
+        <span class="emoji"></span>
+        <span class="btn-text">View Projects</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Gold Cursor -->
+  <div class="cursor"></div>
+
+  <!-- Add Project Modal -->
+  <div id="projectModal" class="modal">
+    <div class="modal-content">
+      <h2>Add a New Project</h2>
+      <input type="text" id="projectNameInput" placeholder="Project Name" />
+      <textarea id="projectDescInput" placeholder="Project Description"></textarea>
+      <button class="close-btn" id="saveProjectBtn">Save</button>
+    </div>
+  </div>
+
+  <script src="../js/script.js"></script>
+</body>
+
+</html>
